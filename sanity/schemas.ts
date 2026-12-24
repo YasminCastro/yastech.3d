@@ -32,7 +32,11 @@ export const cor = defineType({
     }),
     defineField({ name: "ordem", title: "Ordem na lista", type: "number", initialValue: 100 }),
   ],
-  orderings: [{ title: "Ordem", name: "ordem", by: [{ field: "material", direction: "desc" }, { field: "ordem", direction: "asc" }] }],
+  orderings: [
+    { title: "Nome (A–Z)", name: "nomeAsc", by: [{ field: "nome", direction: "asc" }] },
+    { title: "Material e nome (A–Z)", name: "materialNome", by: [{ field: "material", direction: "asc" }, { field: "nome", direction: "asc" }] },
+    { title: "Ordem", name: "ordem", by: [{ field: "material", direction: "desc" }, { field: "ordem", direction: "asc" }] },
+  ],
   preview: {
     select: { nome: "nome", material: "material", hex: "hex", hex2: "hex2" },
     prepare: ({ nome, material, hex, hex2 }) => ({ title: nome, subtitle: `${material} · ${hex2 ? `duo ${hex} + ${hex2}` : hex}` }),
