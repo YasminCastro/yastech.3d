@@ -38,7 +38,7 @@ export function Galeria({ fotos }: { fotos: Produto["fotos"] }) {
 
 /** Coluna da esquerda: foto + cores. Coluna da direita: informações (children) + botão de pedido. */
 export function ProdutoDetalhe({ produto, foto, children }: { produto: Produto; foto: ReactNode; children: ReactNode }) {
-  const porMaterial = (m: Material) => produto.cores.filter((c) => c.material === m)
+  const porMaterial = (m: Material) => produto.cores.filter((c) => c.material === m).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
   const disponiveis = (["PLA", "PETG"] as Material[]).filter((m) => porMaterial(m).length > 0)
   const [material, setMaterial] = useState<Material>(disponiveis[0] ?? "PLA")
   const [cor, setCor] = useState<string>(porMaterial(material)[0]?.nome ?? "")
