@@ -34,7 +34,8 @@ const buscar = <T,>(query: string) => client.fetch<T>(query, {}, { next: { reval
 
 export async function getCores(): Promise<Cor[]> {
   if (!projectId) return []
-  return buscar<Cor[]>(CORES)
+  const cores = await buscar<Cor[]>(CORES)
+  return [...cores].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
 }
 
 export async function getProdutos(): Promise<Produto[]> {
